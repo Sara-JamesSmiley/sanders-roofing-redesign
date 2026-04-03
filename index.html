@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanders Roofing Co. | Family-Owned Roofing Company in Krum, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #151515;
+    --red: #e31d1f;
+    --red-dark: #b71416;
+    --red-soft: #fdeaea;
+    --white: #ffffff;
+    --off: #f7f7f7;
+    --mid: #5f6368;
+    --border: #e5e7eb;
+    --text: #1f2937;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); }
+  a { color: inherit; }
+
+  .topbar {
+    background: var(--navy);
+    color: rgba(255,255,255,.82);
+    padding: 10px 24px;
+    font-size: .9rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .topbar strong { color: var(--white); }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 3px solid var(--red);
+    box-shadow: 0 8px 24px rgba(0,0,0,.06);
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .brand-mark {
+    width: 46px;
+    height: 46px;
+    background: var(--red);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .brand-text {
+    font-family: 'Barlow', sans-serif;
+    line-height: .95;
+  }
+  .brand-text .name {
+    display: block;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: .01em;
+  }
+  .brand-text .sub {
+    display: block;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    color: var(--mid);
+    font-size: .95rem;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--red);
+    color: var(--white);
+    text-decoration: none;
+    padding: 12px 18px;
+    font-weight: 700;
+  }
+
+  .hero {
+    background: linear-gradient(90deg, rgba(21,21,21,.92) 0%, rgba(21,21,21,.82) 45%, rgba(21,21,21,.45) 100%),
+      url('https://images.unsplash.com/photo-1632759145351-bac0f5fcb99d?auto=format&fit=crop&w=1400&q=80') center/cover;
+    color: var(--white);
+  }
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 84px 24px 72px;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(227,29,31,.16);
+    border: 1px solid rgba(255,255,255,.14);
+    color: #ffdede;
+    padding: 8px 14px;
+    font-size: .85rem;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    line-height: .96;
+    font-weight: 800;
+    margin-bottom: 18px;
+    max-width: 720px;
+  }
+  .hero h1 span { color: #ffb3b4; }
+  .hero p {
+    max-width: 660px;
+    font-size: 1.04rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,.84);
+    margin-bottom: 28px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 15px 24px;
+    font-weight: 700;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+  }
+  .btn-secondary {
+    border: 2px solid rgba(255,255,255,.3);
+    color: var(--white);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+    gap: 16px;
+    max-width: 560px;
+  }
+  .stat {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 18px 16px;
+  }
+  .stat strong {
+    display: block;
+    font-family: 'Barlow', sans-serif;
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .stat span {
+    font-size: .82rem;
+    color: rgba(255,255,255,.7);
+  }
+  .hero-card {
+    background: var(--white);
+    color: var(--text);
+    padding: 28px;
+    border-top: 6px solid var(--red);
+    box-shadow: 0 20px 60px rgba(0,0,0,.28);
+  }
+  .hero-card h3 {
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.7rem;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .hero-card p {
+    color: var(--mid);
+    margin-bottom: 18px;
+    font-size: .97rem;
+    line-height: 1.7;
+  }
+  .checklist {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .checklist li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    color: var(--text);
+    font-size: .94rem;
+    line-height: 1.55;
+  }
+  .check {
+    width: 24px;
+    height: 24px;
+    background: var(--red-soft);
+    color: var(--red);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex: 0 0 24px;
+    margin-top: 1px;
+  }
+  .hero-phone {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    background: var(--red);
+    color: var(--white);
+    padding: 15px 18px;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .section {
+    padding: 82px 24px;
+  }
+  .section-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .section-tag {
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.02;
+    color: var(--navy);
+    margin-bottom: 18px;
+  }
+  .section-title span { color: var(--red); }
+  .section-copy {
+    color: var(--mid);
+    max-width: 760px;
+    line-height: 1.8;
+    font-size: 1rem;
+  }
+
+  .services {
+    background: var(--off);
+  }
+  .services-grid {
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .service {
+    background: var(--white);
+    padding: 28px;
+    border-bottom: 4px solid transparent;
+    box-shadow: 0 12px 28px rgba(0,0,0,.05);
+  }
+  .service:hover { border-bottom-color: var(--red); }
+  .service .icon {
+    width: 52px;
+    height: 52px;
+    background: var(--red-soft);
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+  .service h3 {
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.35rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .service p {
+    color: var(--mid);
+    line-height: 1.75;
+    font-size: .95rem;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .photo-card {
+    background: linear-gradient(135deg, #f4f4f4 0%, #e8e8e8 100%);
+    min-height: 460px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .photo-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(227,29,31,.08) 0%, rgba(21,21,21,.08) 100%),
+      url('https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=1200&q=80') center/cover;
+  }
+  .experience-badge {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    background: var(--red);
+    color: var(--white);
+    padding: 18px 20px;
+    min-width: 170px;
+    text-align: center;
+    z-index: 2;
+  }
+  .experience-badge strong {
+    display: block;
+    font-family: 'Barlow', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+  }
+  .experience-badge span {
+    display: block;
+    margin-top: 6px;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+  }
+  .bullet-list {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .bullet-list li {
+    display: flex;
+    gap: 12px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .process {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .process .section-title,
+  .process .section-copy { color: var(--white); }
+  .process .section-copy { color: rgba(255,255,255,.75); }
+  .process-grid {
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .step {
+    background: rgba(255,255,255,.05);
+    padding: 28px 24px;
+    border-top: 3px solid var(--red);
+  }
+  .step .num {
+    font-family: 'Barlow', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(255,255,255,.14);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .step h3 {
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.22rem;
+    margin-bottom: 10px;
+  }
+  .step p {
+    color: rgba(255,255,255,.72);
+    line-height: 1.7;
+    font-size: .93rem;
+  }
+
+  .reviews-grid {
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .review {
+    background: var(--off);
+    padding: 28px;
+    border-top: 4px solid var(--red);
+  }
+  .stars {
+    color: #f59e0b;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+  .review p {
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+  .review .name {
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .review .meta {
+    font-size: .88rem;
+    color: var(--mid);
+    margin-top: 4px;
+  }
+
+  .cta {
+    background: var(--red);
+    color: var(--white);
+  }
+  .cta-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 42px;
+    align-items: center;
+  }
+  .cta h2 {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .cta p {
+    color: rgba(255,255,255,.86);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+  .cta-box {
+    background: var(--white);
+    color: var(--text);
+    padding: 30px;
+  }
+  .cta-box h3 {
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    color: var(--navy);
+  }
+  .cta-box p {
+    color: var(--mid);
+    margin-bottom: 22px;
+  }
+  .cta-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .cta-list li {
+    display: flex;
+    gap: 12px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .cta-call {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    background: var(--navy);
+    color: var(--white);
+    padding: 15px 16px;
+    font-weight: 800;
+  }
+
+  footer {
+    background: #0f0f10;
+    color: rgba(255,255,255,.76);
+    padding: 42px 24px 24px;
+  }
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .footer-brand {
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .footer-brand span { color: #ff8a8b; }
+  .footer-copy {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: .84rem;
+    color: rgba(255,255,255,.45);
+  }
+  .footer-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    line-height: 1.6;
+  }
+  .footer-title {
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #ff8a8b;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 980px) {
+    .nav-links { display: none; }
+    .hero-inner,
+    .split,
+    .cta-inner,
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+    .services-grid,
+    .reviews-grid,
+    .process-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .topbar { font-size: .82rem; }
+    .nav-inner { padding: 14px 18px; }
+    .brand-text .name { font-size: 1.3rem; }
+    .brand-text .sub { font-size: .72rem; }
+    .nav-cta { padding: 10px 14px; font-size: .88rem; }
+    .hero-inner,
+    .section,
+    .cta-inner { padding-left: 18px; padding-right: 18px; }
+    .hero-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div><strong>Family-Owned Roofing Company in Krum, TX</strong> · Serving Wise and Denton Counties since 1978</div>
+  <div><strong>Call Today:</strong> (940) 482-3277</div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <div class="brand-mark">SR</div>
+      <div class="brand-text">
+        <span class="name">Sanders Roofing</span>
+        <span class="sub">Roofing Co., Inc.</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#reviews">Why Homeowners Call Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="tel:9404823277">(940) 482-3277</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Trusted Exterior Experts Since 1978</div>
+      <h1>Family-owned roofing and exterior work for <span>Krum, TX</span> homeowners and businesses.</h1>
+      <p>Sanders Roofing Co., Inc. helps residential and commercial clients with roofing, siding, gutters, and exterior repairs throughout Wise and Denton counties. If the outside of your property needs attention, we’re ready to help with fast service, affordable pricing, and on-site owner supervision.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="tel:9404823277">Call for Your Quote</a>
+        <a class="btn-secondary" href="#services">See Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>1978</strong><span>Serving North Texas</span></div>
+        <div class="stat"><strong>40+</strong><span>Years of experience</span></div>
+        <div class="stat"><strong>Local</strong><span>Family-owned and operated</span></div>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <h3>What homeowners call us for most</h3>
+      <p>When something on the outside of the property needs attention, most clients want a fast answer, clear communication, and work that holds up. That is where Sanders Roofing Co. stands out.</p>
+      <ul class="checklist">
+        <li><span class="check">✓</span><span>Roof leak repair and full roof replacement</span></li>
+        <li><span class="check">✓</span><span>Residential and commercial shingle and metal roofing</span></li>
+        <li><span class="check">✓</span><span>Siding and gutter installation and repair</span></li>
+        <li><span class="check">✓</span><span>Owner-supervised work from a long-standing local company</span></li>
+      </ul>
+      <a class="hero-phone" href="tel:9404823277">Get Your Quote Today · (940) 482-3277</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="section-inner">
+    <div class="section-tag">Services</div>
+    <h2 class="section-title">We handle the <span>entire exterior</span> of your home or business.</h2>
+    <p class="section-copy">The current Sanders Roofing site makes it clear that this is not just a one-service company. The strength of the business is that it can step in for roofing, siding, gutters, and broader exterior needs without making the homeowner chase multiple contractors.</p>
+
+    <div class="services-grid">
+      <div class="service">
+        <div class="icon">🏠</div>
+        <h3>Roofing Installation & Repair</h3>
+        <p>From small leaks to large roofing issues, Sanders Roofing Co. works on residential and commercial shingle and metal roofs and moves quickly when your roof needs attention.</p>
+      </div>
+      <div class="service">
+        <div class="icon">🧰</div>
+        <h3>Siding Services</h3>
+        <p>Damaged siding can hurt curb appeal and expose the structure underneath. The team handles siding installation, repair, and replacement to help protect the exterior of the property.</p>
+      </div>
+      <div class="service">
+        <div class="icon">🌧️</div>
+        <h3>Gutter Installation & Repair</h3>
+        <p>When gutters start failing, water problems follow. Sanders Roofing Co. repairs and installs gutters that help keep runoff moving away from the home the way it should.</p>
+      </div>
+      <div class="service">
+        <div class="icon">🏢</div>
+        <h3>Commercial Exterior Work</h3>
+        <p>Commercial clients can rely on the same experienced team for roofing and exterior work that is handled with the same speed, supervision, and practical problem-solving.</p>
+      </div>
+      <div class="service">
+        <div class="icon">🔨</div>
+        <h3>Exterior Repairs</h3>
+        <p>When the outside of the home has multiple problem areas, Sanders Roofing Co. is positioned as the partner that can address the issue without overcomplicating the project.</p>
+      </div>
+      <div class="service">
+        <div class="icon">📞</div>
+        <h3>Fast Local Quotes</h3>
+        <p>The current site emphasizes quick, affordable service. This redesign keeps that same positioning and makes the next step clearer: call for information and get the project moving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-inner split">
+    <div class="photo-card">
+      <div class="experience-badge">
+        <strong>40+</strong>
+        <span>Years Serving North Texas</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">About Sanders Roofing Co.</div>
+      <h2 class="section-title">A long-standing local company built on <span>experience, affordability, and supervision.</span></h2>
+      <p class="section-copy">For over 40 years, Sanders Roofing Co. has served a wide range of residential and commercial clients with roofing, siding, gutters, and other exterior needs. The current site highlights something many prospects care about immediately: the owners supervise work on-site, which builds confidence that the job will be done correctly.</p>
+      <ul class="bullet-list">
+        <li><span class="check">✓</span><span>Family-owned and operated in Krum, Texas</span></li>
+        <li><span class="check">✓</span><span>Serving Wise County and Denton County clients</span></li>
+        <li><span class="check">✓</span><span>Residential and commercial exterior services from one contractor</span></li>
+        <li><span class="check">✓</span><span>Owner supervision on all work sites</span></li>
+        <li><span class="check">✓</span><span>Positioned as quick, affordable, and dependable</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section process" id="process">
+  <div class="section-inner">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">A simpler path from <span>problem to quote to completed work.</span></h2>
+    <p class="section-copy">The current website has the right ingredients but buries the process. This version makes the next steps clearer so homeowners and business owners know exactly how to get help.</p>
+
+    <div class="process-grid">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Call Sanders Roofing</h3>
+        <p>Reach out directly at (940) 482-3277 and explain what is going on with the roof, siding, gutters, or exterior.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Review the Problem</h3>
+        <p>The team looks at the issue, recommends the right solution, and gives straightforward guidance on the work needed.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Get Your Quote</h3>
+        <p>The estimate process is positioned to be quick and affordable, helping property owners move forward without unnecessary delays.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>Get the Work Done Right</h3>
+        <p>With decades of experience and on-site owner supervision, the project gets completed by a team that has been doing this for years.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="section-inner">
+    <div class="section-tag">Why this prospect is a strong demo candidate</div>
+    <h2 class="section-title">The current Sanders site has the right trust signals — it just needs a <span>stronger modern presentation.</span></h2>
+    <p class="section-copy">This is exactly the kind of local roofing prospect James can use for outreach. The business already has legitimate longevity, clear services, local credibility, and a straightforward CTA. The current site is thin and dated, which makes it a strong candidate for a cleaner replacement-style demo.</p>
+
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"The trust is already there. The redesign opportunity is not about inventing a better business — it is about making the company look as credible online as it already is in the market."</p>
+        <div class="name">Why this matters</div>
+        <div class="meta">Long operating history + weak current presentation</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"The current site uses a strong red-and-black identity and simple messaging. That makes it easy to preserve what is recognizable while dramatically improving clarity and conversion flow."</p>
+        <div class="name">Why this matters</div>
+        <div class="meta">Easy brand continuity for a prospect-facing mockup</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"This company is local to where James lives, in a target vertical James specifically wants to pursue, and the website is clearly dated enough for a before-and-after style outreach asset."</p>
+        <div class="name">Why this matters</div>
+        <div class="meta">Strong fit for the roofing outreach use case</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="cta-inner">
+    <div>
+      <h2>Get your quote today.</h2>
+      <p>Fix up your home with the help of Sanders Roofing Co. From roofing to siding, the company is positioned to help revitalize the exterior of your home or business with experienced, owner-supervised work.</p>
+    </div>
+
+    <div class="cta-box">
+      <h3>Call Sanders Roofing Co.</h3>
+      <p>This prospect-facing demo keeps the original company name, service language, and call-to-action style intact — but presents them in a stronger, more modern way.</p>
+      <ul class="cta-list">
+        <li><span class="check">✓</span><span>Roofing, siding, gutters, and exterior work</span></li>
+        <li><span class="check">✓</span><span>Residential and commercial service coverage</span></li>
+        <li><span class="check">✓</span><span>Serving Krum, Wise County, and Denton County</span></li>
+      </ul>
+      <a class="cta-call" href="tel:9404823277">(940) 482-3277</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Sanders<span>Roofing</span> Co., Inc.</div>
+      <p style="line-height:1.8; max-width:420px; color:rgba(255,255,255,.6);">Family-owned roofing and exterior services in Krum, Texas. Serving homeowners and commercial clients with roofing, siding, gutters, and exterior repairs since 1978.</p>
+    </div>
+    <div>
+      <div class="footer-title">Services</div>
+      <ul class="footer-list">
+        <li>Roofing</li>
+        <li>Siding</li>
+        <li>Gutters</li>
+        <li>Exterior Repairs</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Contact</div>
+      <ul class="footer-list">
+        <li>Krum, TX 76249</li>
+        <li>(940) 482-3277</li>
+        <li>Wise & Denton Counties</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <span>Prospect redesign demo built from public Sanders Roofing website positioning.</span>
+    <span>Client-ready concept page</span>
+  </div>
+</footer>
+
+</body>
+</html>
